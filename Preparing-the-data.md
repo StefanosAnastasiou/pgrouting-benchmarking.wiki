@@ -44,6 +44,7 @@ A new table _roads_noded_ is create and finally create the topology for this tab
 
 pgr_nodeNedwork does not copy all the columns from the original table **roads** so the columns need to be copied: 
 (_street_ column is the addresses, _district_ is the name of the area the road is located and category is the road category in terms of highway, or city roads - 4 for non accessible roads, 3 for small roads, 2 for city roads, 1 for major roads and 0 for highways)
+
 `ALTER TABLE roads_noded
   ADD COLUMN street VARCHAR,
   ADD COLUMN district VARCHAR,
@@ -51,13 +52,13 @@ pgr_nodeNedwork does not copy all the columns from the original table **roads** 
 
 Then copy the data from the original table:
 
-`UPDATE roads_noded AS new
-SET
-  street = old.street,
-  category = old.category,
-  district = old.district,
-FROM roads AS old
-WHERE new.old_id = old.id;`
+ `UPDATE roads_noded AS new
+   SET
+     street = old.street,
+     category = old.category,
+     district = old.district,
+   FROM roads AS old
+  WHERE new.old_id = old.id;`
 
 
 
@@ -72,23 +73,15 @@ In order to determine the cost in Dijkstra's algorithm, two more columns are add
 
 Some roads are not accessible or suitable for vehicles so their needs to be determined as -1
 
-`UPDATE roads_noded SET
-
+  `UPDATE roads_noded SET
     time = 
-
       CASE category
-
             WHEN "4" THEN -1
-
             WHEN "3" THEN distance / 35
-
             WHEN "2" THEN distance / 45
- 
             WHEN "1" THEN distance / 55
-
             WHEN "0" THEN distance / 90
-
-`
+END`
 
 The distance for types of roads that are not suitable for vehicles are also set to -1
 
