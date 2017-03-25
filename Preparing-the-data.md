@@ -101,6 +101,6 @@ The database is set for testing using Dijkstra's algorithm.
 
 `SELECT * FROM pgr_dijktsra('SELECT id, source, target, time AS cost FROM roads_noded', source, target, false)`
 
-The cost parameter can either be time or distance depending on 
+The cost parameter can either be time or distance depending on the user's need.
 
 
