@@ -29,5 +29,9 @@ Topology needs to have source and target columns in the road network so alter yo
 
 `ALTER TABLE roads ADD target INT4`
 
-New columns have been added to the database and it's time to create the topology.
+New columns have been added to the database and it's time to create the topology. In the terminal type:
+
+`SELECT pgr_createTopology('roads', 1, 'geom', 'gid', 'source', 'target');`
+
+The previously created columns source and target have now been filled in a new table is created named _roads_vertices_pgr_ 
 
