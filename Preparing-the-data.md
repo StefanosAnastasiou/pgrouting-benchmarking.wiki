@@ -44,7 +44,6 @@ A new table _roads_noded_ is create and finally create the topology for this tab
 
 pgr_nodeNedwork does not copy all the columns from the original table **roads** so the columns need to be copied: 
 (_street_ column is the addresses, _district_ is the name of the area the road is located and category is the road category in terms of highway, or city roads - 4 for non accessible roads, 3 for small roads, 2 for city roads, 1 for major roads and 0 for highways)
-
 `ALTER TABLE roads_noded
 
   ADD COLUMN street VARCHAR,
