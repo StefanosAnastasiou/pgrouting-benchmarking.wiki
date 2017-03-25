@@ -16,16 +16,16 @@ and enter you password.
 
 Load **PostGIS** and **pgRouting** extensions
 
-`CREATE EXTENSION postgis`
+`CREATE EXTENSION postgis;`
 
-`CREATE EXTENSION pgrouting`
+`CREATE EXTENSION pgrouting;`
 
-After the extensions have been loaded exit the database and enter as user:
+After the extensions have been loaded exit the database and enter as _user_:
 
 `psql routedb`
 
 Topology needs to have source and target columns in the road network so alter you **roads** table:
-`ALTER TABLE roasd ADD source INT4`
+`ALTER TABLE roads ADD source INT4`
 
 `ALTER TABLE roads ADD target INT4`
 
@@ -33,7 +33,7 @@ New columns have been added to the database and it's time to create the topology
 
 `SELECT pgr_createTopology('roads', 1, 'geom', 'gid', 'source', 'target');`
 
-The previously created columns source and target have now been filled in a new table is created named _roads_vertices_pgr_  Topology has now been created in terms of start and end of each line. We need to solve the problem of intersection though. Node have to be created there too so we'll use the **pgr_nodeNetwork** tool.
+The previously created columns source and target have now been filled in a new table is created named _roads_vertices_pgr_  Topology has now been created in terms of start and end of each line. We need to solve the problem of intersection though. Nodes have to be created there too so we'll use the **pgr_nodeNetwork** tool.
 So in the terminal type in the following command: 
 
 `SELECT pgr_nodeNetwork('roads', 1, 'gid', 'geom');`
@@ -59,8 +59,6 @@ Then copy the data from the original table:
      district = old.district,
    FROM roads AS old
   WHERE new.old_id = old.id;`
-
-
 
 
 In order to determine the cost in Dijkstra's algorithm, two more columns are added, distance and time
