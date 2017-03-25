@@ -25,12 +25,9 @@ After the extensions have been loaded exit the database and enter as user:
 `psql routedb`
 
 Topology needs to have source and target columns in the road network so alter you **roads** table:
+`ALTER TABLE roasd ADD source INT4`
 
-`ALTER TABLE edges ADD source INT4;
-
-ALTER TABLE edges ADD target INT4;`
+`ALTER TABLE roads ADD target INT4`
 
 New columns have been added to the database and it's time to create the topology.
-
-
 
