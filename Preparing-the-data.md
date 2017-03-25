@@ -73,15 +73,23 @@ In order to determine the cost in Dijkstra's algorithm, two more columns are add
 
 Some roads are not accessible or suitable for vehicles so their needs to be determined as -1
 
-  `UPDATE roads_noded SET
-    time = 
-      CASE category
-            WHEN "4" THEN -1
-            WHEN "3" THEN distance / 35
+   `UPDATE roads_noded SET
+
+       time = 
+
+          CASE category
+
+              WHEN "4" THEN -1
+
+              WHEN "3" THEN distance / 35
+
             WHEN "2" THEN distance / 45
+
             WHEN "1" THEN distance / 55
+
             WHEN "0" THEN distance / 90
-END`
+
+    END`
 
 The distance for types of roads that are not suitable for vehicles are also set to -1
 
