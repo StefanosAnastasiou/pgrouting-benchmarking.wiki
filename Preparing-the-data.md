@@ -43,10 +43,79 @@ A new table _roads_noded_ is create and finally create the topology for this tab
 `SELECT pgr_createTopology('roads_noded', 1, 'geom', 'id', 'source', 'target');`
 
 pgr_nodeNedwork does not copy all the columns from the original table **roads** so the columns need to be copied: 
-(_street_ column is the addresses, _district_ is the name of the area the road is located and category is the road category in terms of highway, or city roads)
+(_street_ column is the addresses, _district_ is the name of the area the road is located and category is the road category in terms of highway, or city roads - 4 for non accessible roads, 3 for small roads, 2 for city roads, 1 for major roads and 0 for highways)
 
 `ALTER TABLE roads_noded
+
   ADD COLUMN street VARCHAR,
+
   ADD COLUMN district VARCHAR,
+
   ADD COLUMN category VARCHAR;`
+
+Then copy the data from the original table:
+
+`UPDATE roads_noded AS new
+
+SET
+
+  street = old.street,
+
+  category = old.category,
+
+  district = old.district,
+
+FROM roads AS old
+
+WHERE new.old_id = old.id;`
+
+
+In order to determine the cost in Dijkstra's algorithm, two more columns are added, distance and time
+
+`ALTER TABLE roads_noded ADD distance FLOAT8;
+
+ALTER TABLE roads_noded ADD time FLOAT8;
+
+UPDATE roads_noded SET distance = ST_Length(geom) / 1000;`
+
+Some roads are not accessible or suitable for vehicles so their needs to be determined as -1
+
+`UPDATE roads_noded SET
+
+    time = 
+
+      CASE category
+
+            WHEN "4" THEN -1
+
+            WHEN "3" THEN distance / 35
+
+            WHEN "2" THEN distance / 45
+ 
+            WHEN "1" THEN distance / 55
+
+            WHEN "0" THEN distance / 90
+
+`
+
+The distance for types of roads that are not suitable for vehicles are also set to -1
+
+`UPDATE roads_noded SET
+
+  distance =
+
+  CASE type
+
+    WHEN '4' THEN -1
+
+    ELSE distance
+
+  END;`
+
+The database is set for testing using Dijkstra's algorithm.
+
+`SELECT * FROM pgr_dijktsra('SELECT id, source, target, time AS cost FROM roads_noded', source, target, false)`
+
+The cost parameter can either be time or distance depending on 
+
 
