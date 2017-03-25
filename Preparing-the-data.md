@@ -85,17 +85,17 @@ END`
 
 The distance for types of roads that are not suitable for vehicles are also set to -1
 
-`UPDATE roads_noded SET
+  `UPDATE roads_noded SET
 
-  distance =
+     distance =
 
-  CASE type
+     CASE type
+  
+      WHEN '4' THEN -1
 
-    WHEN '4' THEN -1
+     ELSE distance
 
-    ELSE distance
-
-  END;`
+   END;`
 
 The database is set for testing using Dijkstra's algorithm.
 
