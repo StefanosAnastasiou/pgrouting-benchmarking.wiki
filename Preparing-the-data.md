@@ -60,13 +60,15 @@ FROM roads AS old
 WHERE new.old_id = old.id;`
 
 
+
+
 In order to determine the cost in Dijkstra's algorithm, two more columns are added, distance and time
 
-`ALTER TABLE roads_noded ADD distance FLOAT8;
+`ALTER TABLE roads_noded ADD distance FLOAT8;`
 
-ALTER TABLE roads_noded ADD time FLOAT8;
+`ALTER TABLE roads_noded ADD time FLOAT8;`
 
-UPDATE roads_noded SET distance = ST_Length(geom) / 1000;`
+`UPDATE roads_noded SET distance = ST_Length(geom) / 1000;`
 
 Some roads are not accessible or suitable for vehicles so their needs to be determined as -1
 
