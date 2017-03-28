@@ -25,9 +25,9 @@ After the extensions have been loaded exit the database and enter as _user_:
 `psql routedb`
 
 Topology needs to have source and target columns in the road network so alter you **roads** table:
-`ALTER TABLE roads ADD source INT4`
+`ALTER TABLE roads ADD source INT4;`
 
-`ALTER TABLE roads ADD target INT4`
+`ALTER TABLE roads ADD target INT4;`
 
 New columns have been added to the database and it's time to create the topology. In the terminal type:
 
@@ -108,5 +108,11 @@ The database is set for testing using Dijkstra's algorithm.
 `SELECT * FROM pgr_dijktsra('SELECT id, source, target, time AS cost FROM roads_noded', source, target, false)`
 
 The cost parameter can either be time or distance depending on the user's need.
+
+Finally we need to add the _temporary_ database. Since the user input is coming asynchronously via AJAX, then first input needs to be stored somewhere until the second input is coming. Thus we stored the results in a database whose records are cleared after the results are done, with the _clearTempDb_ method in the PHH script
+
+`CREATE TABLE tempo (x1 numeric, y1 numeric, x2 numeric, y2 numeric, user_d varchar);`
+
+After placing the files in the appropriate folders and changing connection parameters in the files, you should be good to go!
 
 
