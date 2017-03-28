@@ -111,7 +111,7 @@ The cost parameter can either be time or distance depending on the user's need.
 
 Finally we need to add the _temporary_ database. Since the user input is coming asynchronously via AJAX, then first input needs to be stored somewhere until the second input is coming. Thus we stored the results in a database whose records are cleared after the results are done, with the _clearTempDb_ method in the PHH script
 
-`CREATE TABLE tempo (x1 numeric, y1 numeric, x2 numeric, y2 numeric, user_d varchar);`
+`CREATE TABLE temporary (x1 numeric, y1 numeric, x2 numeric, y2 numeric, user_d varchar);`
 
 After placing the files in the appropriate folders and changing connection parameters in the files, you should be good to go!
 
